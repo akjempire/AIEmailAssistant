@@ -1,0 +1,279 @@
+/* ===== ROOT THEMES ===== */
+/* RESET */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #020406;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+:root {
+  --bg-dark: radial-gradient(circle at top, #0b1116, #020406);
+  --bg-light: linear-gradient(135deg, #eef7f1, #f7fbf9);
+
+  --card-dark: rgba(8, 16, 22, 0.88);
+  --card-light: #ffffff;
+
+  --accent: #00ffd5;
+  --accent-soft: rgba(0, 255, 213, 0.25);
+  --text-dark: #d6fff6;
+  --text-light: #1b3a3a;
+}
+/* Dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020406;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 213, 0.3);
+  border-radius: 6px;
+}
+/* ===== APP ROOT ===== */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.4s ease;
+}
+
+/* DARK / LIGHT SWITCH */
+.app-root.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.app-root.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* ===== MATRIX BACKGROUND ===== */
+.matrix-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to bottom,
+      rgba(0, 255, 213, 0.03) 0px,
+      rgba(0, 255, 213, 0.03) 1px,
+      transparent 2px,
+      transparent 6px);
+  animation: matrixMove 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes matrixMove {
+  from {
+    background-position-y: 0;
+  }
+
+  to {
+    background-position-y: 600px;
+  }
+}
+
+/* ===== CARD ===== */
+.app-card {
+  background: var(--card-dark);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 32px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 0 50px rgba(0, 255, 213, 0.08);
+}
+
+/* LIGHT CARD */
+.app-root.light .app-card {
+  background: var(--card-light);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== TITLES ===== */
+.app-title {
+  text-align: center;
+  font-size: 26px;
+  color: var(--accent);
+}
+/* Reply container */
+.reply-box {
+  position: relative;
+  margin-top: 10px;
+}
+
+/* Copy button overlay */
+.copy-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 255, 213, 0.15);
+  border: 1px solid rgba(0, 255, 213, 0.4);
+  color: #00ffd5;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.copy-overlay:hover {
+  background: rgba(0, 255, 213, 0.3);
+}
+.app-subtitle {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+/* ===== TEXTAREA ===== */
+.app-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--accent-soft);
+  background-color: #020a0e;
+  color: var(--text-dark);
+  resize: vertical;
+  outline: none;
+}
+
+.app-root.light .app-textarea {
+  background: #f5fffb;
+  color: #123;
+}
+
+/* ===== BUTTON ===== */
+.generate-btn {
+  background: linear-gradient(135deg, #00ffd5, #00bfa5);
+  color: #002d2a;
+  border-radius: 24px;
+  padding: 10px 34px;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: 0 0 25px rgba(0, 255, 213, 0.3);
+}
+
+/* ===== TERMINAL OUTPUT ===== */
+.terminal {
+  margin-top: 20px;
+  background: #010b10;
+  border-radius: 14px;
+  padding: 16px;
+  color: #00ffd5;
+  font-size: 14px;
+  box-shadow: inset 0 0 20px rgba(0, 255, 213, 0.1);
+  white-space: pre-wrap;
+}
+
+/* ===== TOGGLE ===== */
+.toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+/* Tablets & small laptops */
+@media (max-width: 1024px) {
+  .app-card {
+    padding: 24px;
+    max-width: 95%;
+  }
+
+  .app-title {
+    font-size: 22px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .app-root {
+    padding: 12px;
+  }
+
+  .app-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .app-title {
+    font-size: 20px;
+  }
+
+  .app-subtitle {
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .app-textarea {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .generate-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .reply-title {
+    font-size: 16px;
+  }
+
+  .copy-overlay {
+    top: 6px;
+    right: 6px;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .toggle {
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  .app-card {
+    padding: 16px;
+  }
+
+  .app-title {
+    font-size: 18px;
+  }
+
+  .app-subtitle {
+    font-size: 12px;
+  }
+
+  .app-textarea {
+    min-height: 120px;
+  }
+
+  .terminal {
+    font-size: 13px;
+  }
+}
